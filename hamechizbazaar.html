@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>همه چیز بازار - سیستم هوشمند بازاریابی و همکاری در فروش</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@v30.1.0/dist/font-face.css">
+    <style>
+        /* استایل‌های پایه */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Vazir', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* استایل‌های هدر */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin: 0 15px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        /* استایل‌های عمومی */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent-color);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        /* استایل‌های بخش ربات هوشمند */
+        #smart-recommendation {
+            background-color: #fff;
+            padding: 40px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin: 40px 0;
+        }
+        
+        .recommendation-container {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .platform-logos {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .platform-logo {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+        
+        .recommendation-result {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f9f9f9;
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .loading {
+            text-align: center;
+            display: none;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* استایل‌های بخش افیلیت مارکتینگ */
+        .affiliate-section {
+            background-color: var(--light-color);
+            padding: 40px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .affiliate-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .affiliate-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        /* استایل‌های فرم */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Vazir', sans-serif;
+        }
+        
+        .consent-check {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .consent-check input {
+            margin-left: 10px;
+        }
+        
+        /* استایل‌های فوتر */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-bottom {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* رسپانسیو */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 0 10px;
+            }
+            
+            .product-list, .platform-logos {
+                grid-template-columns: 1fr;
+            }
+            
+            .recommendation-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- هدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">همه چیز بازار</div>
+                <ul class="nav-links">
+                    <li><a href="#home">خانه</a></li>
+                    <li><a href="#about">درباره ما</a></li>
+                    <li><a href="#smart-recommendation">پیشنهادات هوشمند</a></li>
+                    <li><a href="#affiliate">افیلیت مارکتینگ</a></li>
+                    <li><a href="#contact">تماس با ما</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- بخش اصلی -->
+    <main>
+        <!-- بخش معرفی -->
+        <section id="home">
+            <div class="container">
+                <h1>سیستم هوشمند بازاریابی و همکاری در فروش</h1>
+                <p>با استفاده از فناوری هوشمند، مشتریان خود را شناسایی کرده و آنان را به صورت اتوماتیک به خرید از فروشگاه شما هدایت کنید.</p>
+                <a href="#smart-recommendation" class="btn">شروع سیستم پیشنهاد هوشمند</a>
+            </div>
+        </section>
+
+        <!-- درباره ما -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">درباره ما</h2>
+                <p>«همه چیز بازار» یک پلتفرم جامع برای تبلیغات و تبادل لینک با برندهای معتبر در سراسر وب است. ما با ارائه راهکارهای خلاقانه، به شما کمک می‌کنیم تا کسب‌وکار خود را به طور موثر معرفی کنید.</p>
+                <p>سیستم هوشمند ما قادر است کاربران را از پلتفرم‌های مختلف شناسایی کرده و بر اساس رفتار و نیازهایشان، محصولات مرتبط را پیشنهاد دهد.</p>
+            </div>
+        </section>
+
+        <!-- ربات هوشمند -->
+        <section id="smart-recommendation">
+            <div class="container">
+                <h2 class="section-title">سیستم پیشنهاد هوشمند محصولات</h2>
+                <div class="recommendation-container">
+                    <p>ما به طور خودکار پلتفرم‌های خرید شما را شناسایی کرده و محصولات مرتبط با نیازهایتان را پیشنهاد می‌دهیم.</p>
+                    
+                    <div class="platform-logos">
+                        <div class="platform-logo">دیجی‌کالا</div>
+                        <div class="platform-logo">با سلام</div>
+                        <div class="platform-logo">ایسام</div>
+                        <div class="platform-logo">اسنپ</div>
+                        <div class="platform-logo">تپسی شاپ</div>
+                    </div>
+                    
+                    <button id="start-recommendation" class="btn">شروع شناسایی و دریافت پیشنهادات</button>
+                    
+                    <div class="loading">
+                        <div class="loading-spinner"></div>
+                        <p>در حال شناسایی و تحلیل اطلاعات...</p>
+                    </div>
+                    
+                    <div class="recommendation-result">
+                        <h3>پیشنهادات اختصاصی برای شما</h3>
+                        <div class="product-list">
+                            <!-- محصولات به صورت دینامیک اضافه خواهند شد -->
+                        </div>
+                        
+                        <div class="affiliate-section">
+                            <h3>خرید از دیجی کالا با لینک اختصاصی ما</h3>
+                            <p>با استفاده از لینک زیر، از دیجی کالا خرید کنید و از مزایای ویژه بهره‌مند شوید.</p>
+                            <a href="https://dgkl.io/api/v1/Click/ZIYsc" class="affiliate-link" target="_blank" id="digikala-affiliate-link">
+                                خرید از دیجی کالا با تخفیف ویژه
+                            </a>
+                            <p>با هر خرید از طریق این لینک، شما از پورسانت همکاری در فروش بهره‌مند خواهید شد.</p>
+                        </div>
+                        
+                        <div class="consent-form">
+                            <h4>برای دریافت کامل پیشنهادات، لطفا اطلاعات تماس خود را وارد کنید:</h4>
+                            <form id="contact-form">
+                                <div class="form-group">
+                                    <label for="user-name">نام کامل:</label>
+                                    <input type="text" id="user-name" name="user-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-phone">شماره تلفن:</label>
+                                    <input type="tel" id="user-phone" name="user-phone" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-email">ایمیل (اختیاری):</label>
+                                    <input type="email" id="user-email" name="user-email">
+                                </div>
+                                <div class="form-group">
+                                    <label for="user-platform">پلتفرم مورد علاقه خرید:</label>
+                                    <select id="user-platform" name="user-platform">
+                                        <option value="digikala">دیجی کالا</option>
+                                        <option value="basanjel">با سلام</option>
+                                        <option value="isam">ایسام</option>
+                                        <option value="snap">اسنپ</option>
+                                        <option value="tapsi">تپسی شاپ</option>
+                                    </select>
+                                </div>
+                                <div class="consent-check">
+                                    <input type="checkbox" id="data-consent" name="data-consent" required>
+                                    <label for="data-consent">موافق هستم که اطلاعاتم برای دریافت پیشنهادات شخصی‌سازی شده ذخیره شود.</label>
+                                </div>
+                                <button type="submit" class="btn">ثبت اطلاعات و دریافت پیشنهادات کامل</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش افیلیت مارکتینگ -->
+        <section id="affiliate">
+            <div class="container">
+                <h2 class="section-title">همکاری در فروش (افیلیت مارکتینگ)</h2>
+                <p>با برنامه همکاری در فروش «همه چیز بازار» همکاری کنید و از کمیسیون فروش بهره‌مند شوید. برای اطلاعات بیشتر، لینک زیر را کلیک کنید.</p>
+                
+                <div class="affiliate-section">
+                    <h3>لینک اختصاصی همکاری در فروش دیجی کالا</h3>
+                    <p>با استفاده از لینک زیر، از دیجی کالا خرید کنید و از پورسانت همکاری در فروش بهره‌مند شوید:</p>
+                    <a href="https://dgkl.io/api/v1/Click/ZIYsc" class="affiliate-link" target="_blank">
+                        https://dgkl.io/api/v1/Click/ZIYsc
+                    </a>
+                    <p>این لینک به سیستم همکاری در فروش دیجی کالا متصل است و تمام خریدهای انجام شده از طریق آن ثبت خواهند شد.</p>
+                </div>
+                
+                <div class="affiliate-info">
+                    <h3>چگونه از سیستم همکاری در فروش بهره ببریم؟</h3>
+                    <p>افیلیت مارکتینگ یا همکاری در فروش، یک روش عالی برای کسب درآمد از طریق معرفی محصولات به دیگران است:cite[1]. در این روش شما با قرار دادن لینک‌های اختصاصی خود، کاربران را به سایت فروشنده هدایت کرده و در ازای هر خرید، پورسانت دریافت می‌کنید:cite[5].</p>
+                    
+                    <h4>مزایای همکاری در فروش با ما:</h4>
+                    <ul>
+                        <li>دریافت پورسانت تا ۱۱٪ از هر خرید انجام شده</li>
+                        <li>پشتیبانی کامل و راهنمایی در فرآیند بازاریابی</li>
+                        <li>دسترسی به آمار دقیق فروش و عملکرد</li>
+                        <li>تسویه حساب سریع و منظم</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- تبادل لینک -->
+        <section id="exchange">
+            <div class="container">
+                <h2 class="section-title">تبادل لینک با پلتفرم‌ها</h2>
+                <p>ما با پلتفرم‌های معتبر زیر تبادل لینک انجام می‌دهیم. برای همکاری، با ما تماس بگیرید.</p>
+                <div class="platform-grid">
+                    <div class="platform">اینستاگرام</div>
+                    <div class="platform">فیسبوک</div>
+                    <div class="platform">ترب</div>
+                    <div class="platform">ایمالز</div>
+                    <div class="platform">ایسام</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- فرم تماس -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">تماس با ما</h2>
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label for="name">نام کامل:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ایمیل:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">پیام:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">ارسال پیام</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- فوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>همه چیز بازار</h3>
+                    <p>مرکز تبلیغات و تبادل لینک با برندهای معتبر</p>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul>
+                        <li><a href="#home">خانه</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                        <li><a href="#affiliate">همکاری در فروش</a></li>
+                        <li><a href="#contact">تماس با ما</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تماس با ما</h3>
+                    <p>ایمیل: info@hamechizbazaar.ir</p>
+                    <p>تلفن: 09354052684-09138384928</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© ۲۰۲۵ همه چیز بازار. تمام حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- اسکریپت‌های جاوااسکریپت -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('start-recommendation');
+            const loading = document.querySelector('.loading');
+            const result = document.querySelector('.recommendation-result');
+            const productList = document.querySelector('.product-list');
+            const contactForm = document.getElementById('contact-form');
+            const digikalaAffiliateLink = document.getElementById('digikala-affiliate-link');
+            
+            // لینک افیلیت مارکتینگ دیجی کالا
+            const affiliateLink = 'https://dgkl.io/api/v1/Click/ZIYsc';
+            
+            // تنظیم لینک افیلیت برای تمامی محصولات
+            digikalaAffiliateLink.href = affiliateLink;
+            
+            // شبیه‌سازی شناسایی پلتفرم‌ها و کاربران
+            startBtn.addEventListener('click', function() {
+                startBtn.style.display = 'none';
+                loading.style.display = 'block';
+                
+                // شبیه‌سازی فرآیند شناسایی
+                setTimeout(function() {
+                    loading.style.display = 'none';
+                    result.style.display = 'block';
+                    
+                    // شناسایی پلتفرم‌های فعال کاربر (شبیه‌سازی)
+                    const userPlatforms = identifyUserPlatforms();
+                    
+                    // دریافت محصولات پیشنهادی بر اساس پلتفرم‌ها
+                    const recommendedProducts = getRecommendedProducts(userPlatforms);
+                    
+                    // نمایش محصولات
+                    displayProducts(recommendedProducts);
+                    
+                    // هدایت به لینک افیلیت در صورت شناسایی دیجی کالا
+                    if (userPlatforms.includes('دیجی‌کالا')) {
+                        setTimeout(function() {
+                            alert('شما به عنوان کاربر دیجی کالا شناسایی شدید. به صفحه خرید هدایت می‌شوید.');
+                            // در نسخه واقعی می‌توان از window.location.href برای هدایت استفاده کرد
+                        }, 2000);
+                    }
+                }, 3000);
+            });
+            
+            // تابع شناسایی پلتفرم‌های کاربر
+            function identifyUserPlatforms() {
+                // در نسخه واقعی، این اطلاعات از کوکی‌ها، localStorage یا API دریافت می‌شود
+                // این یک شبیه‌سازی ساده است
+                const platforms = ['دیجی‌کالا', 'اسنپ', 'تپسی شاپ'];
+                return platforms;
+            }
+            
+            // تابع دریافت محصولات پیشنهادی
+            function getRecommendedProducts(platforms) {
+                // در نسخه واقعی، این اطلاعات از API فروشگاه دریافت می‌شود
+                const allProducts = {
+                    'دیجی‌کالا': [
+                        { id: 1, name: 'گوشی موبایل سامسونگ', price: '۴,۵۰۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: affiliateLink },
+                        { id: 2, name: 'لپ‌تاپ ایسر', price: '۱۲,۰۰۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: affiliateLink }
+                    ],
+                    'با سلام': [
+                        { id: 3, name: 'عسل طبیعی', price: '۱۵۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/basalam' },
+                        { id: 4, name: 'زعفران اصل', price: '۲۲۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/basalam' }
+                    ],
+                    'ایسام': [
+                        { id: 5, name: 'میز ناهارخوری', price: '۱,۸۰۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/isam' },
+                        { id: 6, name: 'مبلمان استیل', price: '۴,۵۰۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/isam' }
+                    ],
+                    'اسنپ': [
+                        { id: 7, name: 'غذای آماده ایتالیایی', price: '۸۵,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/snap' },
+                        { id: 8, name: 'سوپرایز شگفت‌انگیز', price: '۱۲۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/snap' }
+                    ],
+                    'تپسی شاپ': [
+                        { id: 9, name: 'بسته شکلات ویژه', price: '۹۰,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/tapsi' },
+                        { id: 10, name: 'پک نوشیدنی انرژی‌زا', price: '۷۵,۰۰۰ تومان', image: 'https://via.placeholder.com/150', affiliateLink: 'https://example.com/affiliate/tapsi' }
+                    ]
+                };
+                
+                // ترکیب محصولات از پلتفرم‌های شناسایی شده
+                let recommended = [];
+                platforms.forEach(platform => {
+                    if (allProducts[platform]) {
+                        recommended = recommended.concat(allProducts[platform]);
+                    }
+                });
+                
+                // اگر هیچ پلتفرمی شناسایی نشد، محصولات پرطرفدار را نمایش بده
+                if (recommended.length === 0) {
+                    for (const platform in allProducts) {
+                        recommended = recommended.concat(allProducts[platform]);
+                    }
+                }
+                
+                return recommended;
+            }
+            
+            // تابع نمایش محصولات
+            function displayProducts(products) {
+                productList.innerHTML = '';
+                
+                products.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <h4>${product.name}</h4>
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 5px;">
+                        <p>قیمت: ${product.price}</p>
+                        <a href="${product.affiliateLink}" class="btn" target="_blank" style="padding: 8px 16px; font-size: 0.9rem;">مشاهده و خرید</a>
+                    `;
+                    productList.appendChild(productCard);
+                });
+            }
+            
+            // ثبت اطلاعات کاربر در دیتابیس
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userName = document.getElementById('user-name').value;
+                const userPhone = document.getElementById('user-phone').value;
+                const userEmail = document.getElementById('user-email').value;
+                const userPlatform = document.getElementById('user-platform').value;
+                
+                // ذخیره اطلاعات در localStorage (در نسخه واقعی، اطلاعات به سرور ارسال می‌شود)
+                const userData = {
+                    name: userName,
+                    phone: userPhone,
+                    email: userEmail,
+                    platform: userPlatform,
+                    platforms: identifyUserPlatforms(),
+                    timestamp: new Date().toISOString(),
+                    affiliateLink: affiliateLink
+                };
+                
+                // دریافت داده‌های موجود یا ایجاد آرایه جدید
+                let existingData = JSON.parse(localStorage.getItem('userLeads')) || [];
+                existingData.push(userData);
+                
+                // ذخیره داده‌ها
+                localStorage.setItem('userLeads', JSON.stringify(existingData));
+                
+                // نمایش پیام موفقیت
+                alert('اطلاعات شما با موفقیت ثبت شد. پیشنهادات کامل به زودی برای شما ارسال خواهد شد.');
+                contactForm.reset();
+                
+                // هدایت به لینک افیلیت دیجی کالا
+                setTimeout(function() {
+                    window.open(affiliateLink, '_blank');
+                }, 1000);
+                
+                // در اینجا می‌توانید اطلاعات را به سرور نیز ارسال کنید
+                // sendDataToServer(userData);
+            });
+            
+            // تابع ارسال داده به سرور (پیاده‌سازی واقعی)
+            function sendDataToServer(userData) {
+                // استفاده از Fetch API برای ارسال داده به سرور
+                fetch('https://hamechizbazaar.ir/api/save-user-data', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Data saved successfully:', data);
+                })
+                .catch(error => {
+                    console.error('Error saving data:', error);
+                });
+            }
+            
+            // ردیابی کلیک روی لینک افیلیت
+            document.querySelectorAll('a[href*="dgkl.io"]').forEach(link => {
+                link.addEventListener('click', function() {
+                    // ذخیره اطلاعات کلیک در localStorage
+                    const clickData = {
+                        link: this.href,
+                        timestamp: new Date().toISOString(),
+                        userAgent: navigator.userAgent
+                    };
+                    
+                    let clickHistory = JSON.parse(localStorage.getItem('affiliateClicks')) || [];
+                    clickHistory.push(clickData);
+                    localStorage.setItem('affiliateClicks', JSON.stringify(clickHistory));
+                    
+                    // در نسخه واقعی، این اطلاعات به سرور نیز ارسال می‌شوند
+                });
+            });
+        });
+    </script>
+</body>
+</html>
